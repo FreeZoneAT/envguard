@@ -1,0 +1,17 @@
+name: env-check
+on: [push, pull_request]
+
+jobs:
+  envguard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Run envguard's own test suite
+        run: python3 -m unittest test_envguard -v
+      - name: Demo — build a complete .env and verify it
+        run: |
+          cp .env.example .env
+          python3 envguard.py check
